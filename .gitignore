@@ -1,0 +1,11 @@
+target/
+/.tools/
+*.log
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/settings.local.json
+dist/

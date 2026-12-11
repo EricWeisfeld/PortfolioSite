@@ -1,0 +1,11 @@
+[application]
+name = "portfolio"
+default_platform = "web"
+
+[web]
+# Cloudflare compresses responses itself, so no .br/.gz copies are needed.
+pre_compress = false
+
+[web.app]
+# dx writes this into index.html's empty <title>; the meta tags are in index.html.
+title = "Eric Weisfeld · Portfolio"

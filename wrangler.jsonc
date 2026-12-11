@@ -1,0 +1,13 @@
+// Cloudflare Workers, static assets only: no Worker script runs, Cloudflare
+// serves the files dx bundles into dist/public (./build.ps1 locally, or the
+// GitHub workflow on every push to main).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/public",
+    // One page: any unknown path gets index.html rather than a 404.
+    "not_found_handling": "single-page-application"
+  }
+}

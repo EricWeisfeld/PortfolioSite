@@ -1,0 +1,21 @@
+[package]
+name = "portfolio"
+description = "A personal portfolio site: Dioxus, compiled to WebAssembly."
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# dx must be the same version (tools.ps1 uses the 0.7.10 dx from Pairadox's toolchain).
+dioxus = { version = "=0.7.10", features = ["web"] }
+
+# dx builds the web app with these profiles.
+[profile.wasm-dev]
+inherits = "dev"
+opt-level = 1
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
