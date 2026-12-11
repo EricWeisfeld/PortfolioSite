@@ -1,10 +1,12 @@
-# Build the site and deploy it to Cloudflare Workers on every push to main.
-# Pull requests only build. Deploying needs two repository secrets
+# Check that the site builds, on every push to main and every pull request.
+#
+# Cloudflare's own builds deploy the site (README.md), so the deploy step here
+# is normally skipped. To deploy pushes to main from GitHub instead, disconnect
+# the repository in Cloudflare and set two repository secrets
 # (Settings > Secrets and variables > Actions):
 #   CLOUDFLARE_API_TOKEN   an API token with the "Edit Cloudflare Workers" template
 #   CLOUDFLARE_ACCOUNT_ID  from the Workers & Pages overview in the dashboard
-# Until they are set, the deploy step is skipped and the build still runs.
-name: Deploy
+name: Build
 
 on:
   push:
@@ -49,7 +51,3 @@ jobs:
       - name: Deploy to Cloudflare Workers
         if: github.ref == 'refs/heads/main' && env.CLOUDFLARE_API_TOKEN != ''
         run: npx --yes wrangler@4 deploy
-
-      - name: Note a skipped deploy
-        if: github.ref == 'refs/heads/main' && env.CLOUDFLARE_API_TOKEN == ''
-        run: echo "::notice::Built, but not deployed - add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets."

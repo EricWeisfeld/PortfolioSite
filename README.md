@@ -27,12 +27,9 @@ Then open http://localhost:8090. dx rebuilds as files change and hot-reloads mar
 
 The site is static files (HTML, JS, WebAssembly, CSS, images) served by Cloudflare Workers' static assets, with no Worker script. [wrangler.jsonc](wrangler.jsonc) points Cloudflare at `dist/public`.
 
-**Automatic:** [.github/workflows/deploy.yml](.github/workflows/deploy.yml) builds the site on every push and pull request, and deploys every push to `main`. It needs two repository secrets (Settings → Secrets and variables → Actions):
+**Automatic:** connect this repository in the Cloudflare dashboard (Workers & Pages → Create → import a repository). Keep the default deploy command, `npx wrangler deploy`, and leave the build command empty. Every push to `main` then builds and deploys. Cloudflare's build machines have no Rust, so wrangler first runs [cloudflare-build.mjs](cloudflare-build.mjs), which installs Rust and dx there and builds the site.
 
-- `CLOUDFLARE_API_TOKEN`: create one in the Cloudflare dashboard (My Profile → API Tokens) from the **Edit Cloudflare Workers** template.
-- `CLOUDFLARE_ACCOUNT_ID`: shown on the Workers & Pages overview.
-
-Until both are set, the workflow builds and skips the deploy.
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml) also builds every push and pull request, as a check. It can deploy instead of Cloudflare's builds, if the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are set. Use one or the other, or every push deploys twice.
 
 **From this computer:**
 

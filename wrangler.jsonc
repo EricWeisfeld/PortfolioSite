@@ -1,10 +1,12 @@
 // Cloudflare Workers, static assets only: no Worker script runs, Cloudflare
-// serves the files dx bundles into dist/public (./build.ps1 locally, or the
-// GitHub workflow on every push to main).
+// serves the files dx bundles into dist/public.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio",
   "compatibility_date": "2026-12-01",
+  // Builds the site on Cloudflare's build machines, where a fresh clone has
+  // no dist/public. Elsewhere it only checks that the site is already built.
+  "build": { "command": "node cloudflare-build.mjs" },
   "assets": {
     "directory": "./dist/public",
     // One page: any unknown path gets index.html rather than a 404.
